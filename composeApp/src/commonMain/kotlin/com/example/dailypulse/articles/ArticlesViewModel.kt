@@ -19,8 +19,10 @@ class ArticlesViewModel: BaseViewModel() {
 
     private fun getArticles(){
         scope.launch {
+            delay(1500)
+            _articleState.emit(ArticleState(error ="ops more time wait"))
+            delay(1500)
             val fetchedArticles = fetchArticles()
-            delay(500)
             _articleState.emit(ArticleState(articles= fetchedArticles))
         }
     }

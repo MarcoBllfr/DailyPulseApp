@@ -31,6 +31,8 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             // Source: https://mvnrepository.com/artifact/androidx.lifecycle/lifecycle-viewmodel
             implementation(libs.androidx.lifecycle.viewmodel)
+            implementation(libs.ktor.client.okhttp)
+
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -42,7 +44,14 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
+
         }
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+        }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
