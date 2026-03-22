@@ -46,7 +46,9 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
-
+            implementation(libs.material.icons.extended)
+            // Source: https://mvnrepository.com/artifact/org.jetbrains.androidx.navigation/navigation-compose
+            implementation(libs.navigation.compose)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
