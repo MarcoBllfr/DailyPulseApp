@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.sqldelight)
 }
 
 kotlin {
@@ -35,8 +36,11 @@ kotlin {
             // Source: https://mvnrepository.com/artifact/androidx.lifecycle/lifecycle-viewmodel
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.ktor.client.okhttp)
+            implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
+            implementation(libs.sqldelight.android)
+
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -61,12 +65,14 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
 
 
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
+            implementation(libs.sqldelight.native)
         }
 
         commonTest.dependencies {
@@ -102,7 +108,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
-
+sqldelight {
+    databases {
+        register("DailyPulseDatabase") {
+            packageName.set("com.example.dailypulse.db")
+        }
+    }
+}
 dependencies {
     debugImplementation(libs.compose.uiTooling)
 }
