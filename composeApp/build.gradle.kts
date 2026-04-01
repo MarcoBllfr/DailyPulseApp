@@ -35,7 +35,8 @@ kotlin {
             // Source: https://mvnrepository.com/artifact/androidx.lifecycle/lifecycle-viewmodel
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.ktor.client.okhttp)
-
+            implementation(libs.koin.android)
+            implementation(libs.koin.androidx.compose)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -56,6 +57,10 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.kotlinx.datetime)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+
+
 
         }
         iosMain.dependencies {
