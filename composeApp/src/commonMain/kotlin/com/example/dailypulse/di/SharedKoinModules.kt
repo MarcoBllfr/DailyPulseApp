@@ -5,5 +5,6 @@ import com.example.dailypulse.articles.di.articlesModule
 //all shared modules
 val sharedKoinModules = listOf(
     articlesModule,
-    networkModule
+    networkModule,
+    databaseModule
 )
