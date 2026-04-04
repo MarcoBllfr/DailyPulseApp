@@ -19,15 +19,16 @@ class ArticlesViewModel(
         getArticles()
     }
 
-    private fun getArticles() {
-        // Usa viewModelScope: gestisce automaticamente la cancellazione su Android e iOS
+    fun getArticles(forceFetch: Boolean = false) {
         viewModelScope.launch {
-            val fetchedArticles = useCase.getArticles()
-            _articleState.emit(ArticleState(articles = fetchedArticles))
+            _articleState.value = _articleState.value.copy(loading = true)
+
+            try {
+                val fetchedArticles = useCase.getArticles(forceFetch)
+                _articleState.emit(ArticleState(articles = fetchedArticles, loading = false))
+            } catch (e: Exception) {
+                _articleState.emit(ArticleState(error = e.message, loading = false))
+            }
         }
     }
-
-
-
-
 }
