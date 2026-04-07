@@ -8,7 +8,7 @@ class ArticlesRepository(private val dataSource: ArticlesDataSource,
     suspend fun getArticles(forceFetch: Boolean): List<ArticleRaw>{
         if (forceFetch){
             dataSource.clearArticles()
-            fetchArticles()
+            return fetchArticles()
         }
         val articleDb = dataSource.getAllArticles()
         println("got ${articleDb.size} from the db")

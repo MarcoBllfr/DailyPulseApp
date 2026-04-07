@@ -7,7 +7,7 @@ class SourceRepository(
     suspend fun getSources(forceFetch: Boolean): List<SourceRaw>{
         if (forceFetch){
             dataSource.clearSource()
-            fetchSources()
+            return fetchSources()
         }
         val sourceDb = dataSource.getAllSources()
         if (sourceDb.isEmpty()){
