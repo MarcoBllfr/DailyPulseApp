@@ -1,16 +1,21 @@
-package com.example.dailypulse.articles
+package com.example.dailypulse.articles.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.dailypulse.articles.application.ArticleState
+import com.example.dailypulse.articles.application.ArticlesUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-
 class ArticlesViewModel(
     private val useCase : ArticlesUseCase
 ): ViewModel() {
-    private val _articleState: MutableStateFlow<ArticleState> = MutableStateFlow(ArticleState(loading = true))
+    private val _articleState: MutableStateFlow<ArticleState> = MutableStateFlow(
+        ArticleState(
+            loading = true
+        )
+    )
 
      val articleState: StateFlow<ArticleState> get() = _articleState
     //esegue il codice quando il  ArticlesViewModel viene istanziato

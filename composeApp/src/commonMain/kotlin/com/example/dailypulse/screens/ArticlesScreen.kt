@@ -35,8 +35,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.example.dailypulse.articles.Article
-import com.example.dailypulse.articles.ArticlesViewModel
+import com.example.dailypulse.articles.application.Article
+import com.example.dailypulse.articles.presentation.ArticlesViewModel
 import dailypulse.composeapp.generated.resources.Res
 import dailypulse.composeapp.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource

@@ -10,7 +10,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.dailypulse.articles.ArticlesViewModel
+import com.example.dailypulse.articles.presentation.ArticlesViewModel
 import com.example.dailypulse.screens.AboutScreen
 import com.example.dailypulse.screens.ArticlesScreen
 import com.example.dailypulse.screens.Screens
