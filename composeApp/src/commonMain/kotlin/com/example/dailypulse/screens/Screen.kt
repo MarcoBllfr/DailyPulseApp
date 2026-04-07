@@ -6,5 +6,6 @@ enum class Screens(val route: String){
     ),
     ABOUT_DEVICE(
         "about-device"
-    )
+    ),
+    SOURCES_SCREEN("sources-screen")
 }

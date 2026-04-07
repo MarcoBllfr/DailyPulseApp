@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.List
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.List
+import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,11 +48,12 @@ import org.jetbrains.compose.resources.painterResource
 fun ArticlesScreen(
     onAboutButtonClick: () -> Unit,
     articlesViewModel: ArticlesViewModel,
+    onSourcesButtonClick : () -> Unit,
 ){
     val articlesState by articlesViewModel.articleState.collectAsState()
 
     Column {
-        AppBar(onAboutButtonClick)
+        AppBar(onAboutButtonClick,onSourcesButtonClick)
 
 
         PullToRefreshBox(
@@ -68,7 +72,9 @@ fun ArticlesScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AppBar(onAboutButtonClick: () -> Unit) {
+private fun AppBar(
+    onAboutButtonClick: () -> Unit,
+    onSourcesButtonClick: () -> Unit) {
     TopAppBar(
         title={Text(text="Articles")},
         actions = {
@@ -77,6 +83,9 @@ private fun AppBar(onAboutButtonClick: () -> Unit) {
                     imageVector = Icons.Outlined.Info,
                     contentDescription = "About Device Button"
                 )
+            }
+            IconButton(onClick = onSourcesButtonClick) {
+                Icon(imageVector = Icons.Outlined.Menu, contentDescription = "Sources")
             }
         }
     )

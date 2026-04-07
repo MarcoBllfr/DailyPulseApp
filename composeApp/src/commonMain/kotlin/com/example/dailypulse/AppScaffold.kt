@@ -14,6 +14,9 @@ import com.example.dailypulse.articles.presentation.ArticlesViewModel
 import com.example.dailypulse.screens.AboutScreen
 import com.example.dailypulse.screens.ArticlesScreen
 import com.example.dailypulse.screens.Screens
+import com.example.dailypulse.screens.SourcesScreen
+import com.example.dailypulse.sources.presentation.SourcesViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 
 @Composable
@@ -45,13 +48,23 @@ fun AppNavHost(
         composable(Screens.ARTICLES.route) {
             ArticlesScreen(
                 onAboutButtonClick = { navController.navigate(Screens.ABOUT_DEVICE.route) },
-                articlesViewModel,
+                onSourcesButtonClick = { navController.navigate(Screens.SOURCES_SCREEN.route) },
+                articlesViewModel = articlesViewModel,
             )
         }
 
         composable(Screens.ABOUT_DEVICE.route) {
             AboutScreen(
                 onUpButtonClick = { navController.popBackStack() }
+            )
+        }
+        composable(Screens.SOURCES_SCREEN.route) {
+            //ViewModel tramite Koin
+            val sourcesViewModel: SourcesViewModel = koinViewModel()
+
+            SourcesScreen(
+                onUpButtonClick = { navController.popBackStack() },
+                sourcesViewModel = sourcesViewModel
             )
         }
     }
